@@ -1,0 +1,14 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  vst3:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: 7z x NoxenzRiser_windows/NoxenzRiser/NoxenzRiser_v0.1_licenza.zip -osrc
+      - run: cmake -S src/NoxenzRiser_v0.1_licenza/NoxenzRiser -B build
+      - run: cmake --build build --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NoxenzRiser-windows
+          path: build/NoxenzRiser_artefacts/Release/VST3
